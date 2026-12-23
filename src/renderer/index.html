@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>ForeGPT</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body class="nosheet">
+<header class="bar">
+  <div class="brand"><img src="logo.png" alt="" width="20" height="20"><span>ForeGPT</span></div>
+  <h1 id="title"></h1>
+  <div class="links">
+    <button id="studio" class="status" type="button"><i></i><span>Looking for Studio</span></button>
+    <button id="ai" class="status" type="button"><i></i><span>Checking your AI</span></button>
+    <button id="toggle-sheet" class="status" type="button" aria-expanded="false" aria-controls="sheet">Build sheet</button>
+  </div>
+</header>
+<nav class="rail" aria-label="Games">
+  <button id="new" type="button" data-icon="pen">New game</button>
+  <button id="open-library" type="button" data-icon="book">Roblox notes</button>
+  <button id="open-auto" type="button" data-icon="loop">Auto creator</button>
+  <h2 id="games-title">Games</h2>
+  <ul id="games" aria-labelledby="games-title"></ul>
+  <button id="update" type="button" data-icon="up" hidden>Restart to update</button>
+  <button id="open-usage" type="button" data-icon="gauge">Usage</button>
+  <button id="open-settings" type="button" data-icon="gear">Settings</button>
+</nav>
+<main>
+  <div id="chat" class="chat" tabindex="-1"></div>
+  <div id="auto" class="chat auto" hidden></div>
+  <form id="composer" class="composer">
+    <div id="pics" class="pics"></div>
+    <div id="crew" class="crew" hidden></div>
+    <label class="sr" for="text">Message</label>
+    <textarea id="text" rows="2" placeholder="Describe a game, or paste a prompt"></textarea>
+    <div class="tools">
+      <button id="attach" type="button" class="round" aria-label="Add picture" title="Add picture" data-icon="plus"></button>
+      <input id="file" type="file" accept="image/png,image/jpeg" multiple hidden>
+      <select id="mode" aria-label="What to do"></select>
+      <select id="care" aria-label="When to ask you first" title="When to ask you first"></select>
+      <span class="gap"></span>
+      <button id="optimize" type="button" class="quiet" title="Rewrite this prompt for your packs and pick a model for each job">Optimize</button>
+      <button id="effort" type="button" class="quiet" popovertarget="effort-menu" title="How hard the AI thinks"></button>
+      <div id="effort-menu" class="menu" popover aria-label="Effort"></div>
+      <select id="model" aria-label="Model"></select>
+      <button id="send" class="round send" type="submit" data-icon="up" aria-label="Build"></button>
+    </div>
+  </form>
+</main>
+<aside id="sheet" class="sheet" aria-label="Build sheet"></aside>
+<dialog id="settings" class="box" aria-labelledby="settings-title"></dialog>
+<dialog id="usage" class="box" aria-labelledby="usage-title"></dialog>
+<dialog id="library" class="box wide" aria-labelledby="library-title"></dialog>
+<dialog id="optimizer" class="box wide" aria-labelledby="optimizer-title"></dialog>
+<dialog id="automodel" class="box" aria-labelledby="automodel-title"></dialog>
+<dialog id="viewer" class="viewer" aria-label="Picture"></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
